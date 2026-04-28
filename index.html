@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlatformScale-Engine — One Model, Every Platform | LIT8</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #14b8a6;
+            --primary-glow: rgba(20, 184, 166, 0.4);
+            --secondary: #f43f5e;
+            --accent: #eab308;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --tier-mobile: #14b8a6;
+            --tier-console: #8b5cf6;
+            --tier-pc: #f43f5e;
+            --bg-dark: #04130f;
+            --bg-card: #082019;
+            --bg-elevated: #0f3128;
+            --text-primary: #ecfdf5;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --scale-gradient: linear-gradient(135deg, #14b8a6 0%, #8b5cf6 50%, #f43f5e 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 0% 100%, rgba(20, 184, 166, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 0%, rgba(244, 63, 94, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+        }
+
+        .header {
+            background: linear-gradient(180deg, rgba(20, 184, 166, 0.06) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--scale-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: var(--scale-gradient);
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(8px);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--scale-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-subtitle {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .header-badges { display: flex; gap: 0.4rem; }
+
+        .badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .badge.live {
+            background: rgba(20, 184, 166, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .badge.live::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--primary-glow); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 8px transparent; }
+        }
+
+        .main { max-width: 1800px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+        .hero { text-align: center; margin-bottom: 1.5rem; }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            background: var(--scale-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { color: var(--text-secondary); font-size: 1rem; }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 1300px) { .workspace { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(15, 49, 40, 0.6) 0%, transparent 100%);
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body { padding: 1.25rem; }
+
+        /* Tier panels */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .tier-panel {
+            background: var(--bg-elevated);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tier-panel:hover { transform: translateY(-3px); }
+
+        .tier-panel.mobile  { border-color: rgba(20, 184, 166, 0.4); }
+        .tier-panel.console { border-color: rgba(139, 92, 246, 0.4); }
+        .tier-panel.pc      { border-color: rgba(244, 63, 94, 0.4); }
+
+        .tier-panel.active.mobile  { border-color: var(--tier-mobile);  box-shadow: 0 0 24px rgba(20,184,166,0.35); }
+        .tier-panel.active.console { border-color: var(--tier-console); box-shadow: 0 0 24px rgba(139,92,246,0.35); }
+        .tier-panel.active.pc      { border-color: var(--tier-pc);      box-shadow: 0 0 24px rgba(244,63,94,0.35); }
+
+        .tier-header {
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tier-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tier-panel.mobile  .tier-name { color: var(--tier-mobile); }
+        .tier-panel.console .tier-name { color: var(--tier-console); }
+        .tier-panel.pc      .tier-name { color: var(--tier-pc); }
+
+        .tier-badge {
+            font-size: 0.6rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background: var(--bg-dark);
+            font-family: 'Fira Code', monospace;
+            color: var(--text-muted);
+        }
+
+        .tier-canvas {
+            aspect-ratio: 16/10;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+
+        .tier-canvas img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.4s;
+        }
+
+        .tier-panel.mobile .tier-canvas img {
+            filter: blur(0.8px) saturate(0.85) brightness(0.92);
+            image-rendering: pixelated;
+        }
+        .tier-panel.console .tier-canvas img {
+            filter: blur(0.2px) saturate(1.0);
+        }
+        .tier-panel.pc .tier-canvas img {
+            filter: saturate(1.1) contrast(1.05);
+        }
+
+        .tier-canvas-overlay {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(0,0,0,0.85);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-family: 'Fira Code', monospace;
+            color: white;
+            backdrop-filter: blur(8px);
+        }
+
+        .tier-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 0.7rem;
+            gap: 0.4rem;
+            background: var(--bg-dark);
+        }
+
+        .tier-stat { text-align: center; }
+
+        .tier-stat-value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .tier-panel.mobile  .tier-stat-value { color: var(--tier-mobile); }
+        .tier-panel.console .tier-stat-value { color: var(--tier-console); }
+        .tier-panel.pc      .tier-stat-value { color: var(--tier-pc); }
+
+        .tier-stat-label {
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.1rem;
+        }
+
+        /* Tier device strip */
+        .device-strip {
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.65rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .device-list {
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ping-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+            animation: pingPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pingPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Distillation tree */
+        .distill-tree {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .distill-tree-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .tree-svg { width: 100%; height: 160px; }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .control-btn:hover { border-color: var(--primary); background: rgba(20, 184, 166, 0.1); }
+
+        .control-btn.active {
+            border-color: var(--primary);
+            background: rgba(20, 184, 166, 0.2);
+            color: var(--primary);
+        }
+
+        .control-btn.primary {
+            background: var(--scale-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        .control-btn.primary:hover { transform: translateY(-1px); }
+
+        /* Cost summary */
+        .cost-summary {
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .cost-cell {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .cost-cell-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            background: var(--scale-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cost-cell-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+        .model-info { background: var(--bg-elevated); border-radius: 12px; padding: 1rem; }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .model-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--scale-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .model-name { font-size: 1rem; font-weight: 700; }
+        .model-version { font-size: 0.7rem; color: var(--text-muted); font-family: 'Fira Code', monospace; }
+
+        .model-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .model-stat {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .model-stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+        }
+
+        .model-stat-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tradeoff chart */
+        .tradeoff-section { background: var(--bg-elevated); border-radius: 12px; padding: 1rem; }
+
+        .tradeoff-chart {
+            position: relative;
+            height: 180px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1.5rem 1.5rem 2rem 2.2rem;
+        }
+
+        .axis-label {
+            position: absolute;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            text-transform: uppercase;
+        }
+
+        .axis-x { bottom: 0.4rem; left: 50%; transform: translateX(-50%); }
+        .axis-y { top: 50%; left: 0.3rem; transform: translateY(-50%) rotate(-90deg); transform-origin: left top; }
+
+        .tradeoff-grid {
+            position: absolute;
+            inset: 1.5rem 1.5rem 2rem 2.2rem;
+            border-left: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tradeoff-point {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--bg-dark);
+        }
+
+        .tradeoff-point:hover { transform: translate(-50%, 50%) scale(1.4); }
+
+        .tradeoff-point.mobile  { background: var(--tier-mobile); box-shadow: 0 0 10px rgba(20, 184, 166, 0.5); }
+        .tradeoff-point.console { background: var(--tier-console); box-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+        .tradeoff-point.pc      { background: var(--tier-pc); box-shadow: 0 0 10px rgba(244, 63, 94, 0.5); }
+
+        .point-label {
+            position: absolute;
+            font-size: 0.6rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--text-secondary);
+            transform: translate(-50%, -180%);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Deployment log */
+        .deploy-log { max-height: 220px; overflow-y: auto; }
+
+        .log-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.7rem;
+            background: var(--bg-elevated);
+            border-radius: 10px;
+            margin-bottom: 0.4rem;
+            border-left: 3px solid var(--primary);
+            animation: slideIn 0.3s ease;
+        }
+
+        .log-item.console { border-left-color: var(--tier-console); }
+        .log-item.pc { border-left-color: var(--tier-pc); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .log-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(20, 184, 166, 0.2);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .log-item.console .log-icon { background: rgba(139, 92, 246, 0.2); }
+        .log-item.pc .log-icon { background: rgba(244, 63, 94, 0.2); }
+
+        .log-content { flex: 1; min-width: 0; }
+        .log-title { font-size: 0.78rem; font-weight: 600; margin-bottom: 0.15rem; }
+        .log-meta { font-size: 0.62rem; color: var(--text-muted); font-family: 'Fira Code', monospace; }
+
+        /* Loading overlay */
+        .processing-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 19, 15, 0.97);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .processing-overlay.active { display: flex; }
+
+        .scale-animation {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .scale-node {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            animation: scalePulse 2s ease-in-out infinite;
+            border: 2px solid;
+        }
+
+        .scale-node.teacher {
+            border-color: var(--primary);
+            background: rgba(20, 184, 166, 0.15);
+            color: var(--primary);
+        }
+        .scale-node.student-1 {
+            border-color: var(--tier-console);
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--tier-console);
+            animation-delay: 0.3s;
+            width: 60px; height: 60px;
+        }
+        .scale-node.student-2 {
+            border-color: var(--tier-mobile);
+            background: rgba(20, 184, 166, 0.15);
+            color: var(--tier-mobile);
+            animation-delay: 0.6s;
+            width: 50px; height: 50px;
+        }
+
+        .scale-arrow {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+        }
+
+        @keyframes scalePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .processing-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+        .processing-stage {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .processing-progress {
+            width: 280px;
+            height: 5px;
+            background: var(--bg-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .processing-bar {
+            height: 100%;
+            background: var(--scale-gradient);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.3rem; }
+        .toast-title { font-size: 0.85rem; font-weight: 600; }
+        .toast-message { font-size: 0.7rem; color: var(--text-muted); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📐</div>
+                <div>
+                    <div class="logo-text">PlatformScale-Engine</div>
+                    <div class="logo-subtitle">LIT8 · Cross-Platform · One Model, Three Tiers</div>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge live">● 3 Tiers Live</span>
+                <span class="badge">Progressive Distillation</span>
+                <span class="badge">Early-Exit Branches</span>
+                <span class="badge">Mobile · Console · PC</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="hero">
+            <h1>📐 One Model, Every Platform</h1>
+            <p>Single neural enhancement model exported to three quality/cost tiers via progressive distillation. Same scene, three platforms — switch instantly.</p>
+        </div>
+
+        <div class="workspace">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🎮 Cross-Platform Output</h3>
+                    <span style="font-size: 0.7rem; color: var(--text-muted); font-family: 'Fira Code';" id="sceneMeta">Scene: Castle Interior · UE5 capture</span>
+                </div>
+                <div class="card-body">
+                    <div class="tier-grid" id="tierGrid">
+                        <!-- Mobile -->
+                        <div class="tier-panel mobile active" data-tier="mobile" onclick="selectTier('mobile')">
+                            <div class="tier-header">
+                                <div class="tier-name">📱 Mobile</div>
+                                <div class="tier-badge">tinyNet · 2.1M</div>
+                            </div>
+                            <div class="tier-canvas">
+                                <img class="tier-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=720" alt="Mobile">
+                                <div class="tier-canvas-overlay">720p · 30fps</div>
+                            </div>
+                            <div class="tier-stats">
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">3.2</div>
+                                    <div class="tier-stat-label">ms</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">180</div>
+                                    <div class="tier-stat-label">MB VRAM</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">28.4</div>
+                                    <div class="tier-stat-label">PSNR</div>
+                                </div>
+                            </div>
+                            <div class="device-strip">
+                                <div class="device-list">iPhone 14+ · Snapdragon 8 Gen 2+</div>
+                                <div class="ping-dot"></div>
+                            </div>
+                        </div>
+
+                        <!-- Console -->
+                        <div class="tier-panel console" data-tier="console" onclick="selectTier('console')">
+                            <div class="tier-header">
+                                <div class="tier-name">🎮 Console</div>
+                                <div class="tier-badge">midNet · 8.4M</div>
+                            </div>
+                            <div class="tier-canvas">
+                                <img class="tier-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1440" alt="Console">
+                                <div class="tier-canvas-overlay">1440p · 60fps</div>
+                            </div>
+                            <div class="tier-stats">
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">5.8</div>
+                                    <div class="tier-stat-label">ms</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">640</div>
+                                    <div class="tier-stat-label">MB VRAM</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">31.7</div>
+                                    <div class="tier-stat-label">PSNR</div>
+                                </div>
+                            </div>
+                            <div class="device-strip">
+                                <div class="device-list">PS5 · Xbox Series X|S · Switch 2</div>
+                                <div class="ping-dot"></div>
+                            </div>
+                        </div>
+
+                        <!-- PC -->
+                        <div class="tier-panel pc" data-tier="pc" onclick="selectTier('pc')">
+                            <div class="tier-header">
+                                <div class="tier-name">🖥️ PC (High)</div>
+                                <div class="tier-badge">fullNet · 24M</div>
+                            </div>
+                            <div class="tier-canvas">
+                                <img class="tier-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=2560&q=95" alt="PC">
+                                <div class="tier-canvas-overlay">4K · 144fps</div>
+                            </div>
+                            <div class="tier-stats">
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">6.9</div>
+                                    <div class="tier-stat-label">ms</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">1.4</div>
+                                    <div class="tier-stat-label">GB VRAM</div>
+                                </div>
+                                <div class="tier-stat">
+                                    <div class="tier-stat-value">34.1</div>
+                                    <div class="tier-stat-label">PSNR</div>
+                                </div>
+                            </div>
+                            <div class="device-strip">
+                                <div class="device-list">RTX 3060+ · RX 6700+</div>
+                                <div class="ping-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="distill-tree">
+                        <div class="distill-tree-title">🌲 PROGRESSIVE DISTILLATION ARCHITECTURE</div>
+                        <svg class="tree-svg" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Connection lines -->
+                            <path d="M 300 40 L 110 110" stroke="rgba(20, 184, 166, 0.6)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+                            <path d="M 300 40 L 300 110" stroke="rgba(139, 92, 246, 0.6)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+                            <path d="M 300 40 L 490 110" stroke="rgba(244, 63, 94, 0.6)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+
+                            <!-- Teacher node -->
+                            <rect x="220" y="10" width="160" height="50" rx="8" fill="rgba(20, 184, 166, 0.1)" stroke="#14b8a6" stroke-width="1.5"/>
+                            <text x="300" y="30" text-anchor="middle" fill="#14b8a6" font-family="Sora" font-size="11" font-weight="700">Teacher Network</text>
+                            <text x="300" y="48" text-anchor="middle" fill="#94a3b8" font-family="Fira Code" font-size="9">42M params · float32 · pretrained</text>
+
+                            <!-- Mobile branch -->
+                            <rect x="20" y="105" width="180" height="42" rx="8" fill="rgba(20, 184, 166, 0.1)" stroke="#14b8a6" stroke-width="1.5"/>
+                            <text x="110" y="123" text-anchor="middle" fill="#14b8a6" font-family="Sora" font-size="10" font-weight="700">tinyNet (mobile)</text>
+                            <text x="110" y="138" text-anchor="middle" fill="#94a3b8" font-family="Fira Code" font-size="8">2.1M · INT8 · early exit @ 4</text>
+
+                            <!-- Console branch -->
+                            <rect x="210" y="105" width="180" height="42" rx="8" fill="rgba(139, 92, 246, 0.1)" stroke="#8b5cf6" stroke-width="1.5"/>
+                            <text x="300" y="123" text-anchor="middle" fill="#8b5cf6" font-family="Sora" font-size="10" font-weight="700">midNet (console)</text>
+                            <text x="300" y="138" text-anchor="middle" fill="#94a3b8" font-family="Fira Code" font-size="8">8.4M · FP16 · early exit @ 8</text>
+
+                            <!-- PC branch -->
+                            <rect x="400" y="105" width="180" height="42" rx="8" fill="rgba(244, 63, 94, 0.1)" stroke="#f43f5e" stroke-width="1.5"/>
+                            <text x="490" y="123" text-anchor="middle" fill="#f43f5e" font-family="Sora" font-size="10" font-weight="700">fullNet (PC)</text>
+                            <text x="490" y="138" text-anchor="middle" fill="#94a3b8" font-family="Fira Code" font-size="8">24M · FP16 · full depth</text>
+
+                            <!-- Labels -->
+                            <text x="200" y="80" text-anchor="middle" fill="#64748b" font-family="Fira Code" font-size="8">distill</text>
+                            <text x="305" y="80" text-anchor="middle" fill="#64748b" font-family="Fira Code" font-size="8">distill</text>
+                            <text x="400" y="80" text-anchor="middle" fill="#64748b" font-family="Fira Code" font-size="8">distill</text>
+                        </svg>
+                    </div>
+
+                    <div class="controls">
+                        <button class="control-btn primary" onclick="cycleScene()">
+                            <span>🎬</span><span>Cycle Scene</span>
+                        </button>
+                        <button class="control-btn" onclick="redistill()">⚡ Re-distill</button>
+                        <button class="control-btn" onclick="exportTier()">📦 Export Active Tier</button>
+                        <button class="control-btn" onclick="abTest()">🅰️🅱️ A/B Test</button>
+                    </div>
+
+                    <div class="cost-summary">
+                        <div class="cost-cell">
+                            <div class="cost-cell-value" id="totalReach">~3.8B</div>
+                            <div class="cost-cell-label">Devices Reached</div>
+                        </div>
+                        <div class="cost-cell">
+                            <div class="cost-cell-value">×11</div>
+                            <div class="cost-cell-label">Speedup vs Teacher</div>
+                        </div>
+                        <div class="cost-cell">
+                            <div class="cost-cell-value">1</div>
+                            <div class="cost-cell-label">Training Run</div>
+                        </div>
+                        <div class="cost-cell">
+                            <div class="cost-cell-value">3</div>
+                            <div class="cost-cell-label">Deployment Tiers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧠 Engine Info</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="model-info">
+                            <div class="model-header">
+                                <div class="model-icon">📐</div>
+                                <div>
+                                    <div class="model-name">PlatformScale-Engine</div>
+                                    <div class="model-version">v0.7.1 · ONNX / CoreML / TensorRT</div>
+                                </div>
+                            </div>
+                            <div class="model-stats">
+                                <div class="model-stat">
+                                    <div class="model-stat-value">42M</div>
+                                    <div class="model-stat-label">Teacher</div>
+                                </div>
+                                <div class="model-stat">
+                                    <div class="model-stat-value">3</div>
+                                    <div class="model-stat-label">Student Tiers</div>
+                                </div>
+                                <div class="model-stat">
+                                    <div class="model-stat-value">12</div>
+                                    <div class="model-stat-label">Target Backends</div>
+                                </div>
+                                <div class="model-stat">
+                                    <div class="model-stat-value">94%</div>
+                                    <div class="model-stat-label">Quality Retained</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Quality / Latency Tradeoff</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="tradeoff-section">
+                            <div class="tradeoff-chart">
+                                <div class="axis-label axis-x">Latency (ms) →</div>
+                                <div class="axis-label axis-y">PSNR (dB) →</div>
+                                <div class="tradeoff-grid">
+                                    <div class="tradeoff-point mobile" style="left: 25%; bottom: 25%;">
+                                        <div class="point-label" style="color: var(--tier-mobile);">Mobile</div>
+                                    </div>
+                                    <div class="tradeoff-point console" style="left: 55%; bottom: 60%;">
+                                        <div class="point-label" style="color: var(--tier-console);">Console</div>
+                                    </div>
+                                    <div class="tradeoff-point pc" style="left: 80%; bottom: 88%;">
+                                        <div class="point-label" style="color: var(--tier-pc);">PC</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Deployment Log</h3>
+                        <span style="font-size: 0.65rem; color: var(--text-muted);" id="logCount">3 events</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="deploy-log" id="deployLog">
+                            <div class="log-item">
+                                <div class="log-icon">📱</div>
+                                <div class="log-content">
+                                    <div class="log-title">Mobile build deployed</div>
+                                    <div class="log-meta">tinyNet.tflite · 8.4 MB · CoreML + TFLite</div>
+                                </div>
+                            </div>
+                            <div class="log-item console">
+                                <div class="log-icon">🎮</div>
+                                <div class="log-content">
+                                    <div class="log-title">Console build deployed</div>
+                                    <div class="log-meta">midNet.onnx · 33.6 MB · DirectML + Metal</div>
+                                </div>
+                            </div>
+                            <div class="log-item pc">
+                                <div class="log-icon">🖥️</div>
+                                <div class="log-content">
+                                    <div class="log-title">PC build deployed</div>
+                                    <div class="log-meta">fullNet.engine · 96 MB · TensorRT FP16</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="scale-animation">
+            <div class="scale-node teacher">🧠</div>
+            <div class="scale-arrow">→</div>
+            <div class="scale-node student-1">🎮</div>
+            <div class="scale-arrow">→</div>
+            <div class="scale-node student-2">📱</div>
+        </div>
+        <div class="processing-text">Re-distilling Engine...</div>
+        <div class="processing-stage" id="processingStage">Loading teacher checkpoint...</div>
+        <div class="processing-progress"><div class="processing-bar" id="processingBar"></div></div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle">Success!</div>
+            <div class="toast-message" id="toastMessage">Operation complete</div>
+        </div>
+    </div>
+
+    <script>
+        const scenes = [
+            { name: 'Castle Interior',  img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e' },
+            { name: 'Forest Path',      img: 'https://images.unsplash.com/photo-1448375240586-882707db888b' },
+            { name: 'Sci-Fi Corridor',  img: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176' },
+            { name: 'Cyberpunk Alley',  img: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131' },
+            { name: 'Mountain Vista',   img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b' }
+        ];
+
+        let sceneIdx = 0;
+        let activeTier = 'mobile';
+        let logCount = 3;
+
+        function selectTier(tier) {
+            activeTier = tier;
+            document.querySelectorAll('.tier-panel').forEach(p => {
+                p.classList.toggle('active', p.dataset.tier === tier);
+            });
+
+            const labels = {
+                mobile:  { title: '📱 Mobile tier selected',  meta: 'tinyNet · 2.1M params · 3.2ms · iPhone 14+' },
+                console: { title: '🎮 Console tier selected', meta: 'midNet · 8.4M params · 5.8ms · PS5/XSX' },
+                pc:      { title: '🖥️ PC tier selected',     meta: 'fullNet · 24M params · 6.9ms · RTX 3060+' }
+            };
+            showToast(labels[tier].title, labels[tier].meta);
+        }
+
+        function cycleScene() {
+            sceneIdx = (sceneIdx + 1) % scenes.length;
+            const scene = scenes[sceneIdx];
+            const widths = [720, 1440, 2560];
+            document.querySelectorAll('.tier-image').forEach((img, i) => {
+                const w = widths[i];
+                img.src = `${scene.img}?w=${w}${i === 2 ? '&q=95' : ''}`;
+            });
+            document.getElementById('sceneMeta').textContent = `Scene: ${scene.name} · UE5 capture`;
+            showToast('🎬 Scene Changed', `${scene.name} · rendered on all 3 tiers`);
+        }
+
+        async function redistill() {
+            const overlay = document.getElementById('processingOverlay');
+            const bar = document.getElementById('processingBar');
+            const stage = document.getElementById('processingStage');
+            overlay.classList.add('active');
+
+            const stages = [
+                'Loading teacher checkpoint (42M params)...',
+                'Initializing tinyNet (mobile) student...',
+                'Distilling block 1/12 → mobile...',
+                'Distilling block 6/12 → mobile + console...',
+                'Distilling block 12/12 → all 3 tiers...',
+                'Calibrating INT8 quantization for mobile...',
+                'Exporting CoreML / TFLite / ONNX / TensorRT...'
+            ];
+
+            let progress = 0;
+            for (let i = 0; i < stages.length; i++) {
+                stage.textContent = stages[i];
+                const target = ((i + 1) / stages.length) * 100;
+                while (progress < target) {
+                    progress += Math.random() * 4 + 2;
+                    if (progress > target) progress = target;
+                    bar.style.width = progress + '%';
+                    await sleep(70);
+                }
+            }
+            await sleep(300);
+            overlay.classList.remove('active');
+
+            addDeployLog('mobile', '📱', 'Mobile build re-distilled', 'tinyNet.tflite · 8.4 MB · 94.1% retained');
+            addDeployLog('console', '🎮', 'Console build re-distilled', 'midNet.onnx · 33.6 MB · 96.8% retained');
+            addDeployLog('pc', '🖥️', 'PC build re-distilled', 'fullNet.engine · 96 MB · 99.2% retained');
+
+            showToast('⚡ Re-distillation Complete', '3 tiers exported · 12 backend formats');
+        }
+
+        function addDeployLog(tier, icon, title, meta) {
+            const log = document.getElementById('deployLog');
+            const entry = document.createElement('div');
+            entry.className = `log-item ${tier === 'mobile' ? '' : tier}`;
+            const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+            entry.innerHTML = `
+                <div class="log-icon">${icon}</div>
+                <div class="log-content">
+                    <div class="log-title">${title}</div>
+                    <div class="log-meta">${time} · ${meta}</div>
+                </div>
+            `;
+            log.insertBefore(entry, log.firstChild);
+            logCount++;
+            const items = log.querySelectorAll('.log-item');
+            if (items.length > 12) items[items.length - 1].remove();
+            document.getElementById('logCount').textContent = `${Math.min(logCount, 12)} events`;
+        }
+
+        function exportTier() {
+            const sizes = { mobile: '8.4 MB', console: '33.6 MB', pc: '96 MB' };
+            const fmts = { mobile: '.tflite + .mlmodel', console: '.onnx', pc: '.engine (TensorRT)' };
+            showToast(`📦 Exporting ${activeTier}`, `${fmts[activeTier]} · ${sizes[activeTier]}`);
+            addDeployLog(activeTier,
+                activeTier === 'mobile' ? '📱' : activeTier === 'console' ? '🎮' : '🖥️',
+                `${activeTier.charAt(0).toUpperCase() + activeTier.slice(1)} tier exported`,
+                `${fmts[activeTier]} · ${sizes[activeTier]}`);
+        }
+
+        function abTest() {
+            showToast('🅰️🅱️ A/B Test Started', 'Comparing FullNet vs Teacher on 1000 frames');
+            setTimeout(() => {
+                addDeployLog('pc', '📊', 'A/B test complete', 'fullNet retained 99.2% PSNR · ×6 faster');
+            }, 1500);
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+    </script>
+</body>
+</html>
